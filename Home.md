@@ -2,7 +2,7 @@
 
 ## Introduction
 
-VagrantSpec is a vagrant plugin that allows you to run system tests on a Vagrant node set after the build, configuration, and orchestration phases. The build phase is the instantiation of the node set. The configuration phase is the application of configuration management to your system. The orchestration phase is systematic application of coordinated events to converge into a ready state. After all is said and done, it is a wise choice to validate that the system is functioning as desired. This is where vagrant_spec comes in. 
+VagrantSpec is a vagrant plugin that allows you to run system tests on a Vagrant node set after the build, configuration, and orchestration phases. The build phase is the instantiation of the node set. The configuration phase is the application of configuration management to your system. The orchestration phase is systematic application of coordinated events to converge into a ready state. After all is said and done, it is wise to validate that the system is functioning as desired. This is where vagrant_spec comes in. 
 
 ## What You'll Need
 
