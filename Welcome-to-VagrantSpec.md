@@ -10,6 +10,6 @@ A basic understanding of Ruby syntax will be helpful in this tutorial. While a f
 
 A basic understanding of [RSpec](http://rspec.info/) will be of use in this tutorial. [ServerSpec](http://serverspec.org/) is the most widely used framework for testing system resources to date. That being said, it was chosen as the core of the vagrant_spec plugin. Since it is an extension of RSpec, understanding RSpec fundamentals will be useful. However, it isn't mandatory for this tutorial. We will be going over some of those basics to get you up to speed. 
 
-Lastly, the vagrant_spec officially supports OSX and Linux workstations at this time. While the plugin may work fine on Windows, it has not been tested on this platform so results may vary. 
+Lastly, vagrant_spec officially supports OSX and Linux workstations at this time. While the plugin may work fine on Windows, it has not been tested on this platform so results may vary. 
 
 Now that we have all of that out of the way, let's jump right in. 
