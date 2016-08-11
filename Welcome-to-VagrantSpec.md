@@ -13,3 +13,5 @@ A basic understanding of [RSpec](http://rspec.info/) will be of use in this tuto
 Lastly, vagrant_spec officially supports OSX and Linux workstations at this time. While the plugin may work fine on Windows, it has not been tested on this platform so results may vary. 
 
 Now that we have all of that out of the way, let's jump right in. 
+
+[Next](https://github.com/miroswan/vagrant_spec/wiki/Creating-a-Project)
