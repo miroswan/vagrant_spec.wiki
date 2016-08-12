@@ -5,8 +5,6 @@ In this section, we will create a Makefile that will ease the execution of the v
 Create a file called Makefile in your Vagrant directory and add the following contents:
 
 ```
-.PHONY: default all up install_roles init deploy test destroy
-
 default: up install_roles init deploy test
 
 all: up install_roles init deploy test destroy
@@ -15,7 +13,7 @@ up:
 	vagrant up
 
 install_roles:
-	ansible-galaxy install -r requirements.yaml
+	ansible-galaxy install -r requirements.yml
 
 init:
 	vagrant spec init
