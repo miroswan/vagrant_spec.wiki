@@ -2,6 +2,7 @@ The goal of the section is to deploy [Apache Mesos](http://mesos.apache.org/) to
 
 * Ansible Playbooks
 * Ansible Galaxy
+* Ansible Inventory generation within Vagrant
 
 ## Requiring Ansible Roles
 
@@ -82,6 +83,46 @@ mesos1 ansible_host=127.0.0.1 ansible_port=2222 ansible_user=vagrant ansible_ssh
 mesos2 ansible_host=127.0.0.1 ansible_port=2200 ansible_user=vagrant ansible_ssh_private_key_file=/Users/demitri/Vagrant/mesos_test/.vagrant/machines/mesos2/virtualbox/private_key
 mesos3 ansible_host=127.0.0.1 ansible_port=2201 ansible_user=vagrant ansible_ssh_private_key_file=/Users/demitri/Vagrant/mesos_test/.vagrant/machines/mesos3/virtualbox/private_key
 ```
+
+Note: If you see an error, it is likely that you're vagrant machines are not active. If this happens, try running the following:
+
+```
+vagrant up && vagrant spec init
+```
+
+## The Ansible Playbook
+
+Next, we will create a simple Ansible Playbook to deploy Apache Mesos and it's Apache Zookeeper dependency to mesos1, mesos2, and mesos3. Create a file called site.yml and enter the following contents:
+
+```
+# Empty play that only gather facts once and set required variables.
+- name: Mesos
+  hosts: mesos-masters
+  gather_facts: yes
+  vars:
+    zookeeper_hostnames: "{{ groups.zookeeper | join(':' + zookeeper_client_port + ',') }}:{{ zookeeper_client_port }}"
+
+# Play to install only "primaries" mesos.
+- name: Mesos Primaries
+  hosts: mesos-masters
+  sudo: yes
+  gather_facts: no
+  roles:
+    - { role: ansible-mesos, mesos_install_mode: master }
+    
+```
+
+Let's break this down. 
+
+The Ansible Playbook is a YAML file that expects an Array of Hashes. Each Hash configures a given task. The first task simply gathers facts about each system targeted by the value provided in the hosts key. Additionally, it sets the value of the zookeeper_hostnames key which will be critical to the configuration of the zookeeper instances on each Mesos host. It uses Jinja2 templating to create a string based on the nodes within the zookeeper group and the default zookeeper client port provided within the zookeeper role. Since the ansible-mesos role declares the zookeeper role as a dependency, we have access to both. 
+
+The second task brings in the ansible-mesos role and sets mesos_install_mode to master. This will effectively install and start apache mesos masters on mesos1, mesos2 and mesos3. 
+
+To run the playbook, execute the following:
+
+ansible-playbook site.yml -i vagrantspec_inventory
+
+The first parameter is the playbook we intend to execute. The -i flag accepts the desired inventory file. In this case, we want to use the Ansible Inventory file we've dynamically generated with vagrant_spec. 
 
 
   
