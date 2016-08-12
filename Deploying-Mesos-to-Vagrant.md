@@ -79,7 +79,7 @@ mesos2 ansible_host=127.0.0.1 ansible_port=2200 ansible_user=vagrant ansible_ssh
 mesos3 ansible_host=127.0.0.1 ansible_port=2201 ansible_user=vagrant ansible_ssh_private_key_file=/Users/demitri/Vagrant/mesos_test/.vagrant/machines/mesos3/virtualbox/private_key
 ```
 
-Note: If you see an error, it is likely that you're vagrant machines are not active. If this happens, try running the following:
+**Note:** If you see an error, it is likely that you're vagrant machines are not active. If this happens, try running the following:
 
 ```
 vagrant up && vagrant spec init
