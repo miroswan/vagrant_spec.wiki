@@ -97,5 +97,5 @@ for ip in 192.168.33.10 192.168.33.20 192.168.33.30 192.168.33.15; do ping -c 1 
 
 Now, let's get Mesos deployed!
 
-## Deploying Mesos to Vagrant
+## [Next: Deploying Mesos to Vagrant](https://github.com/miroswan/vagrant_spec/wiki/Deploying-Mesos-to-Vagrant)
 
