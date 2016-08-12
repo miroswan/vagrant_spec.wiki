@@ -120,7 +120,9 @@ The second task brings in the ansible-mesos role and sets mesos_install_mode to 
 
 To run the playbook, execute the following:
 
+```
 ansible-playbook site.yml -i vagrantspec_inventory
+```
 
 The first parameter is the playbook we intend to execute. The -i flag accepts the desired inventory file. In this case, we want to use the Ansible Inventory file we've dynamically generated with vagrant_spec. 
 
