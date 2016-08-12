@@ -95,28 +95,20 @@ vagrant up && vagrant spec init
 Next, we will create a simple Ansible Playbook to deploy Apache Mesos and it's Apache Zookeeper dependency to mesos1, mesos2, and mesos3. Create a file called site.yml and enter the following contents:
 
 ```
-# Empty play that only gather facts once and set required variables.
-- name: Mesos
-  hosts: mesos-masters
-  gather_facts: yes
-  vars:
-    zookeeper_hostnames: "{{ groups.zookeeper | join(':' + zookeeper_client_port + ',') }}:{{ zookeeper_client_port }}"
-
-# Play to install only "primaries" mesos.
 - name: Mesos Primaries
   hosts: mesos-masters
   sudo: yes
-  gather_facts: no
+  gather_facts: yes
+  vars:
+    zookeeper_hostnames: "{{ groups.zookeeper | join(':' + zookeeper_client_port + ',') }}:{{ zookeeper_client_port }}"
+    mesos_ip: "{{ ansible_all_ipv4_addresses[1] }}" 
   roles:
     - { role: ansible-mesos, mesos_install_mode: master }
-    
 ```
 
 Let's break this down. 
 
-The Ansible Playbook is a YAML file that expects an Array of Hashes. Each Hash configures a given task. The first task simply gathers facts about each system targeted by the value provided in the hosts key. Additionally, it sets the value of the zookeeper_hostnames key which will be critical to the configuration of the zookeeper instances on each Mesos host. It uses Jinja2 templating to create a string based on the nodes within the zookeeper group and the default zookeeper client port provided within the zookeeper role. Since the ansible-mesos role declares the zookeeper role as a dependency, we have access to both. 
-
-The second task brings in the ansible-mesos role and sets mesos_install_mode to master. This will effectively install and start apache mesos masters on mesos1, mesos2 and mesos3. 
+The Ansible Playbook is a YAML file that expects an Array of Hashes. Each Hash configures a given task. The first task simply gathers facts about each system targeted by the value provided in the hosts key. Additionally, it sets the value of the zookeeper_hostnames key which will be critical to the configuration of the zookeeper instances on each Mesos host. It uses Jinja2 templating to create a string based on the nodes within the zookeeper group and the default zookeeper client port provided within the zookeeper role. It sets the mesos_ip to the second network interface since we want to get to it by ip and hostname within Vagrant. Lastely, it brings in the ansible-mesos role and sets mesos_install_mode to master. This will effectively install and start apache mesos masters on mesos1, mesos2 and mesos3. 
 
 To run the playbook, execute the following:
 
@@ -126,6 +118,6 @@ ansible-playbook site.yml -i vagrantspec_inventory
 
 The first parameter is the playbook we intend to execute. The -i flag accepts the desired inventory file. In this case, we want to use the Ansible Inventory file we've dynamically generated with vagrant_spec. 
 
+To manually verify if Mesos is running, navigate to mesos1:5050, mesos2:5050, or mesos3:5050 in your browser. You should see the web application running at either instance. 
 
-  
-
+## Next: SeverSpec Testing
