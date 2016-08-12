@@ -121,4 +121,4 @@ The first parameter is the playbook we intend to execute. The -i flag accepts th
 
 To manually verify if Mesos is running, navigate to mesos1:5050, mesos2:5050, or mesos3:5050 in your browser. You should see the web application running at either instance. 
 
-## Next: SeverSpec Testing
+## [Next: SeverSpec Testing](https://github.com/miroswan/vagrant_spec/wiki/ServerSpec-Testing)
