@@ -90,6 +90,6 @@ This command will run all of the tests specified in the Vagrantfile. If any of t
 
 Next, we will setup a Makefile to help with the automation of these execution tasks
 
-## Next: Makefile Setup
+## [Next: Extra Credit: Makefile Setup](https://github.com/miroswan/vagrant_spec/wiki/Extra-Credit:-Makefile-Setup)
 
  
