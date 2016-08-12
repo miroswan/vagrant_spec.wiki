@@ -31,9 +31,9 @@ In the second test, we validate that the service master-master is running. We us
 
 A full list of ServerSpec resources and their corresponding matchers can be found [here](http://serverspec.org/resource_types.html). 
 
-Tip: ServerSpec supports a command method that allows you to validate the standard output, standard error, and exit code of a command. You can leverage this method and matcher set to test just about anything you would need on each system in your fleet. 
+**Tip:** ServerSpec supports a command method that allows you to validate the standard output, standard error, and exit code of a command. You can leverage this method and matcher set to test just about anything you would need on each system in your fleet. 
 
-Note: You will notice that the ServerSpec documentation uses the should syntax instead of the expect syntax. In the world of RSpec testing, should syntax is considered deprecated in favor of expect. Take a look at [Better Specs](http://betterspecs.org/) to get a handle on RSpec best practices for a clean code base. 
+**Note:** You will notice that the ServerSpec documentation uses the should syntax instead of the expect syntax. In the world of RSpec testing, should syntax is considered deprecated in favor of expect. Take a look at [Better Specs](http://betterspecs.org/) to get a handle on RSpec best practices for a clean code base. 
 
 ## Routing Tests to Nodes
 
