@@ -14,4 +14,4 @@ Lastly, vagrant_spec officially supports OSX and Linux workstations at this time
 
 Now that we have all of that out of the way, let's jump right in. 
 
-##[Next: Creating a Project](https://github.com/miroswan/vagrant_spec/wiki/Creating-a-Project)
+##[Next: Creating a Project](https://github.com/miroswan/vagrant_spec/wiki/Setup-the-Vagrant-Configuration)
