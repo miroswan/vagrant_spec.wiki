@@ -72,7 +72,7 @@ Next, run ```vagrant up```. This will instantiate each of the nodes configured i
 To validate the correct network configuration for your virtual machine set, run the following:
 
 ```
-for ip in 192.168.33.10 192.168.33.20 192.168.33.30 192.168.33.15; do ping -c 1 $ip; done
+for ip in 192.168.33.10 192.168.33.20 192.168.33.30; do ping -c 1 $ip; done
 ```
 
 Now, let's get Mesos deployed!
