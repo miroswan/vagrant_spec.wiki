@@ -10,6 +10,7 @@ To start, open up your favorite terminal program and enter into a directory suit
 mkdir mesos_test
 cd mesos_test
 vagrant init --minimal ubuntu/trusty64
+vagrant plugin install vagrant_spec
 vagrant plugin install vagrant-hostmanager
 ```
 
