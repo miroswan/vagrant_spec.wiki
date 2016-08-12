@@ -89,7 +89,7 @@ This code chunk will serve as our Nginx proxy to the three mesos masters. The co
 
 Next, run ```vagrant up```. This will instantiate each of the nodes configured in your Vagrantfile. If you use configuration management tools such as Chef or Puppet, you could configure each virtual machine instance to retrieve a baseline configuration that your organization expects on each node, such as SSH keys or packages. However, for the purposes of this demonstration, we'll jump right into application configuration and orchestration. 
  
-To validate the correct network configuration for your virtual machine set, run the following to validate the private ip configuration for your Vagrant virtual machines:
+To validate the correct network configuration for your virtual machine set, run the following:
 
 ```
 for ip in 192.168.33.10 192.168.33.20 192.168.33.30 192.168.33.15; do ping -c 1 $ip; done
