@@ -24,7 +24,7 @@ end
 
 The Vagrant.configure("2") class method call creates a Vagrant::Configuration Version 2 object and yields itself with the config variable for further configuration within the file. Setting config.vm.box allows us to set the image to use for any virtual machine within the configuration file. Since we've passed this value from the command line, Vagrant conveniently configured this for us. 
 
-The plugin command will allow the hosts and the guests to reference each other by hostname. This is merely for convenience. 
+The plugin commands will install vagrant_spec and vagrant-hostmanager. The latter will allow the hosts and the guests to reference each other by hostname. This is merely for convenience. 
 
 ## Multi-Machine Vagrant Configuration
 
