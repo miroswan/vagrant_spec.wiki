@@ -103,7 +103,13 @@ Next, we will create a simple Ansible Playbook to deploy Apache Mesos and it's A
 
 Let's break this down. 
 
-The Ansible Playbook is a YAML file that expects an Array of Hashes. Each Hash configures a given task. The first task simply gathers facts about each system targeted by the value provided in the hosts key. Additionally, it sets the value of the zookeeper_hostnames key which will be critical to the configuration of the zookeeper instances on each Mesos host. It uses Jinja2 templating to create a string based on the nodes within the zookeeper group and the default zookeeper client port provided within the zookeeper role. It sets the mesos_ip to the second network interface since we want to get to it by ip and hostname within Vagrant. Lastely, it brings in the ansible-mesos role and sets mesos_install_mode to master. This will effectively install and start apache mesos masters on mesos1, mesos2 and mesos3. 
+The Ansible Playbook is a YAML file that expects an Array of Hashes. Each Hash configures a given task. This simple playbook is comprised of a single task. 
+
+This task gathers facts about each system targeted by the value provided in the hosts key. These facts are often used to assist with configuration within Ansible Playbooks. 
+
+The task sets/overrides two variables: zookeeper_hostnames and mesos_ip. The value of zookeeper_hostnames uses Jinja2 templating to create a string based on the nodes within the zookeeper group and the default zookeeper client port provided within the zookeeper role. This allows the mesos role to properly configure zookeeper on each Mesos master instance. Additionally, the playbook overrides the mesos_ip variable. Setting it to the second network interface allows us to contact Mesos using the IP address we have configured within our Vagrantfile. 
+
+The task also brings in the ansible-mesos role and sets mesos_install_mode to master. This will effectively install and start apache mesos masters on mesos1, mesos2 and mesos3. 
 
 To run the playbook, execute the following:
 
