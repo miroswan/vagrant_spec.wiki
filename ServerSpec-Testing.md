@@ -23,7 +23,7 @@ Let's break this down.
 
 The [describe](http://rspec.info/documentation/3.5/rspec-core/RSpec/Core/ExampleGroup.html#describe-class_method) method takes a parameter that describes what we are testing within its block. In this case, we are testing the mesos_masters that we've deployed via Ansible. 
 
-Each [it](http://rspec.info/documentation/3.5/rspec-core/RSpec/Core/ExampleGroup.html#it-class_method) method takes a string parameter that describes what we are actually testing. In RSpec we use [expectations](http://rspec.info/documentation/3.5/rspec-expectations/) and matchers to validate the functionality of anything within our code. In the context of serverspec, we are using ServerSpec matchers to validate that Server resources are in the desired state. 
+Each [it](http://rspec.info/documentation/3.5/rspec-core/RSpec/Core/ExampleGroup.html#it-class_method) method takes a string parameter that describes what we are actually testing. In RSpec we use [expectations and matchers](http://rspec.info/documentation/3.5/rspec-expectations/) to validate the functionality of anything within our code. In the context of serverspec, we are using ServerSpec matchers to validate that Server resources are in the desired state. 
 
 The first test expects that port 5050 is listening on each node. port is a serverspec method that takes an integer as the port number. be_running is the matcher to use to validate if the port is running. 
 
