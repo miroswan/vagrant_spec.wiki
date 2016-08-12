@@ -32,6 +32,6 @@ destroy:
 
 Note: Be sure to use tabs instead of spaces when working with Makefiles.
 
-Now, we should be able to run ```make all``` within a continuous integration or continuous deployment pipeline prior to releasing any changing to our application. For more information regarding make, go [here](https://www.gnu.org/software/make/manual/make.html). 
+Now, we should be able to run ```make all``` within a continuous integration or continuous deployment pipeline prior to releasing any changing to our application. Alternatively, each task can be split into separate pipeline stages. For more information regarding make, go [here](https://www.gnu.org/software/make/manual/make.html). 
 
 ## Next: Conclusion
