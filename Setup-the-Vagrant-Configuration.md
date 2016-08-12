@@ -1,8 +1,6 @@
-We'll create a very basic project called mesos_test. The project will setup a vanilla Mesos cluster and verify basic functionality of the cluster. By the end of this tutorial, you should have a basic understanding of the following:
+We'll create a very basic project called mesos_test. The project will setup a vanilla Mesos cluster and verify basic functionality of the cluster. By the end of this section, you should have a basic understanding of the following:
 
-* Vagrant configuration
-* Ansible configuration
-* ServerSpec testing basics
+* Multi-Machine Vagrant configuration
 
 ## Basic Vagrant Configuration
 
