@@ -55,11 +55,6 @@ Vagrant.configure('2') do |config|
     end
   end
 
-  config.vm.define :mesos do |node|
-    node.vm.hostname = 'mesos'
-    node.vm.network(:private_network, ip: "192.168.33.15")
-  end
-
   config.spec.ansible_inventory = {
     'mesos-masters' => %w(mesos1 mesos2 mesos3),
     'zookeeper'     => %w(mesos1 mesos2 mesos3)
