@@ -2,6 +2,8 @@
 
 VagrantSpec is a vagrant plugin that allows you to run system tests on a Vagrant node set after the build, configuration, and orchestration phases. The build phase is the instantiation of the node set. The configuration phase is the application of configuration management to your system. The orchestration phase is systematic application of coordinated events to converge into a ready state. After all is said and done, it is wise to validate that the system is functioning as desired. This is where vagrant_spec comes in. 
 
+This tutorial will walk you through the creation of the Vagrantfile, the deployment of Apache Mesos the Vagrant virtual machines, Ansible playbook configuration and execution, and ServerSpec testing. Take a look at the next section to see what you'll need to get started. 
+
 ## What You'll Need
 
 To get started, you'll need to download [Vagrant](https://www.vagrantup.com/downloads.html) and [Virtualbox](https://www.virtualbox.org/wiki/Downloads). Vagrant is the virtual machine manager that uses Ruby to configure local and remote node sets for development and testing. If this is new to you, please take a look at the [vagrant tutorial](https://www.vagrantup.com/docs/getting-started/). VirtualBox is the default virtual machine hypervisor for Vagrant. It is free and open source, so Vagrant will use it under the hood. 
