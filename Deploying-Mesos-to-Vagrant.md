@@ -87,7 +87,7 @@ vagrant up && vagrant spec init
 
 ## The Ansible Playbook
 
-Next, we will create a simple Ansible Playbook to deploy Apache Mesos and it's Apache Zookeeper dependency to mesos1, mesos2, and mesos3. Create a file called site.yml and enter the following contents:
+Next, we will create a simple Ansible Playbook to deploy Apache Mesos and its Apache Zookeeper dependency to mesos1, mesos2, and mesos3. Create a file called site.yml and enter the following contents:
 
 ```
 - name: Mesos Primaries
